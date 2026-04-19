@@ -2,7 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import toast from 'react-hot-toast'
 import {
-  LayoutDashboard, Users, ShoppingBag, Mail, TrendingUp, CheckSquare, FileText, LogOut
+  LayoutDashboard, Users, ShoppingBag, Mail, TrendingUp, CheckSquare, FileText, LogOut, Zap
 } from 'lucide-react'
 
 const nav = [
@@ -34,13 +34,13 @@ export default function Layout() {
             <div className="logo-icon">TH</div>
             <div>
               <div className="logo-name">Thread House</div>
-              <div className="logo-sub">Design CRM</div>
+              <div className="logo-sub">CRM v2.0</div>
             </div>
           </div>
         </div>
 
-        <nav className="nav-section" style={{ flex: 1 }}>
-          <div className="nav-label">Menu</div>
+        <nav className="nav-section">
+          <div className="nav-label">Navigation</div>
           {nav.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -48,19 +48,36 @@ export default function Layout() {
               end={end}
               className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
             >
-              <Icon size={16} />
+              <Icon size={15} />
               {label}
             </NavLink>
           ))}
         </nav>
 
+        <div style={{ padding: '8px 18px 12px' }}>
+          <div style={{
+            background: 'rgba(0,229,160,0.06)',
+            border: '1px solid rgba(0,229,160,0.12)',
+            borderRadius: 10,
+            padding: '12px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10
+          }}>
+            <Zap size={14} color="var(--primary)" />
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--primary)', fontFamily: 'Space Mono, monospace' }}>n8n ACTIVE</div>
+              <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 1 }}>Automation running</div>
+            </div>
+            <div className="status-dot live" style={{ marginLeft: 'auto', marginRight: 0 }}></div>
+          </div>
+        </div>
+
         <div className="sidebar-footer">
           <div className="user-card">
             <div className="user-avatar">{initials}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="user-name" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {user?.email}
-              </div>
+              <div className="user-name">{user?.email}</div>
               <div className="user-role">Solo Founder</div>
             </div>
             <button className="btn btn-ghost btn-icon" onClick={handleSignOut} title="Sign out">
